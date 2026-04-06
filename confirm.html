@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Confirmation</title>
+</head>
+<body>
+
+<h2>Order Confirmed 🎉</h2>
+
+<div id="orderDetails"></div>
+
+
+<script>
+
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+const address = localStorage.getItem("deliveryAddress");
+const payment = localStorage.getItem("paymentMethod");
+
+let total = 0;
+let itemsHTML = "";
+
+cart.forEach(item => {
+  total += item.price;
+  itemsHTML += `<p>${item.name} - ₹${item.price}</p>`;
+});
+
+// Show details
+document.getElementById("orderDetails").innerHTML = `
+  <h3>Ordered Items:</h3>
+  ${itemsHTML}
+  <p><strong>Total:</strong> ₹${total}</p>
+  <p><strong>Delivery Address:</strong> ${address}</p>
+  <p><strong>Payment Method:</strong> ${payment}</p>
+`;
+
+// Save order
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+let newOrder = {
+  id: "ORD" + Math.floor(Math.random() * 100000),
+  items: cart,
+  total: total,
+  address: address,
+  payment: payment,
+  date: new Date().toLocaleString(),
+  status: "Confirmed"
+};
+
+orders.push(newOrder);
+localStorage.setItem("orders", JSON.stringify(orders));
+
+
+
+// Redirect to home after 3 sec
+setTimeout(() => {
+  window.location.href = "index.html";
+}, 3000);
+</script>
+</script>
+
+
+</body>
+</html>
+

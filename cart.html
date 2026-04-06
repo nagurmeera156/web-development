@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page-container" style="padding:24px 16px;">
+  <div class="card" style="max-width:1100px; width:100%; display:flex; gap:20px;">
+
+    <!-- LEFT: Cart items list -->
+    <div class="cart-left" style="flex:1;">
+      <h2 style="margin-bottom:12px;">Your Cart 🛒</h2>
+      <div id="cart-items"></div>
+    </div>
+
+    <!-- RIGHT: Summary -->
+    <aside class="cart-right" style="width:340px;">
+      <div class="summary-box">
+        <h3>Order Summary</h3>
+
+        <div class="summary-section">
+          <h4>📍 Address Details</h4>
+          <p id="addressText">No address added</p>
+        </div>
+
+        <div class="summary-section">
+          <h4>📦 Ordered Details</h4>
+          <p>Total Items: <span id="cart-count-panel">0</span></p>
+          <p>Total Price: ₹<span id="cart-total-panel">0</span></p>
+        </div>
+
+        <div class="summary-section">
+          <h4>💳 Payment Details</h4>
+          <p id="paymentText">Payment Mode: Cash on Delivery</p>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button id="checkoutBtn" class="btn-primary" style="width:100%">Proceed to Checkout</button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Add Address</title>
+  <link rel="stylesheet" href="style.css">
+  <style>body{background:#f5f7fa}</style>
+</head>
+<body>
+
+<div class="page-container">
+  <div class="card">
+    <h2>Enter Delivery Address</h2>
+
+    <form id="addressForm">
+      <div class="form-row">
+        <label class="form-label" for="name">Full name</label>
+        <input class="form-input" type="text" id="name" placeholder="Full Name" required>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="address">Address</label>
+        <input class="form-input" type="text" id="address" placeholder="Address" required>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="city">City</label>
+        <input class="form-input" type="text" id="city" placeholder="City" required>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="pincode">Pincode</label>
+        <input class="form-input" type="text" id="pincode" placeholder="Pincode" required>
+      </div>
+
+      <div style="margin-top:10px;">
+        <button class="btn-primary" type="submit">Continue to Payment</button>
+      </div>
+
+      <p class="small-note">We will use this address for order delivery.</p>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+

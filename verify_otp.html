@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .otp-card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: min(420px, 90vw);
+            text-align: center;
+        }
+
+        .otp-card h2 {
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 1.4rem;
+        }
+
+        .otp-card input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            margin-bottom: 16px;
+        }
+
+        .otp-card button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #007bff;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .otp-card button:hover {
+            background: #0056b3;
+        }
+
+        .message {
+            margin: 12px 0 0;
+            color: #555;
+            min-height: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="otp-card">
+    <h2>Verify OTP</h2>
+    <form id="otpForm">
+        <input id="otpInput" type="text" inputmode="numeric" pattern="\d{4,6}" maxlength="6" placeholder="Enter OTP" required>
+        <button type="submit">Verify</button>
+    </form>
+    <div class="message" id="otpMessage">Enter the OTP sent to your email or phone.</div>
+</div>
+
+<script>
+const otpForm = document.getElementById('otpForm');
+const otpInput = document.getElementById('otpInput');
+const otpMessage = document.getElementById('otpMessage');
+
+otpForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const enteredOtp = otpInput.value.trim();
+    const savedOtp = localStorage.getItem('otp');
+
+    if (!enteredOtp) {
+        otpMessage.textContent = 'Please enter the OTP.';
+        otpMessage.style.color = 'red';
+        return;
+    }
+
+    if (!savedOtp) {
+        otpMessage.textContent = 'No OTP found. Please return to login and request a new OTP.';
+        otpMessage.style.color = 'red';
+        return;
+    }
+
+    if (enteredOtp === savedOtp) {
+        localStorage.setItem('loggedIn', 'true');
+        otpMessage.textContent = 'OTP verified! Redirecting...';
+        otpMessage.style.color = 'green';
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 900);
+        return;
+    }
+
+    otpMessage.textContent = 'Invalid OTP. Please try again.';
+    otpMessage.style.color = 'red';
+});
+</script>
+
+</body>
+</html>

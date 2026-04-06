@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order History</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.order-card {
+    background: #fff;
+    padding: 20px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+}
+
+.order-box {
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    background: #fafafa;
+}
+
+button {
+    padding: 6px 10px;
+    margin-top: 5px;
+    cursor: pointer;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #0056b3;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <div class="order-card">
+
+        <h2>My Orders</h2>
+
+        <div id="orderList"></div>
+
+        <br>
+        <button onclick="goHome()">Back to Home</button>
+
+    </div>
+</div>
+
+<script>
+// Load and display orders
+window.onload = function() {
+    displayOrders();
+};
+
+function displayOrders() {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    let orderList = document.getElementById("orderList");
+
+    orderList.innerHTML = "";
+
+    if (orders.length === 0) {
+        orderList.innerHTML = "No orders yet";
+        return;
+    }
+
+   orders.forEach((order, index) => {
+  let items = "";
+  order.items.forEach(i => {
+    items += `<li>${i.name} - ₹${i.price}</li>`;
+  });
+
+  let div = document.createElement("div");
+  div.className = "order-box";
+
+  // Status color
+  let color = order.status === "Cancelled" ? "red" : "green";
+
+  div.innerHTML = `
+    <b>Order ID:</b> ${order.id}<br>
+    <b>Items:</b><ul>${items}</ul>
+    <b>Total:</b> ₹${order.total}<br>
+    <b>Address:</b> ${order.address}<br>
+    <b>Payment:</b> ${order.payment}<br>
+    <b>Date:</b> ${order.date}<br>
+    <b>Status:</b> <span style="color:${color};">${order.status}</span><br><br>
+
+    <button onclick="cancelOrder(${index})" ${order.status==="Cancelled"?"disabled":""}>Cancel</button>
+    <button onclick="deleteOrder(${index})">Delete</button>
+  `;
+
+  orderList.appendChild(div);
+});
+}
+
+// ✅ Cancel Order
+function cancelOrder(index) {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    orders[index].status = "Cancelled";
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert("Order Cancelled");
+
+    displayOrders();
+}
+
+// Delete order (your original function)
+function deleteOrder(index) {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.splice(index, 1);
+    localStorage.setItem("orders", JSON.stringify(orders));
+    displayOrders();
+}
+
+// Go back to home page
+function goHome() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
